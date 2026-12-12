@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Aguz Celluler</title>
+<style>
+:root{--blue:#175cd3;--navy:#102a56;--bg:#f4f7fb;--ink:#182230;--muted:#667085;--line:#e4eaf2;--green:#079455;--red:#d92d20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#123b79,#1765d1);color:white;padding:22px 18px 25px;border-radius:0 0 22px 22px}
+.brand{font-weight:800;font-size:20px;letter-spacing:.4px}.sub{opacity:.8;font-size:12px;margin-top:3px}
+main{padding:14px 14px 90px;max-width:760px;margin:auto}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-10px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 3px 12px #14213d08}
+.k{font-size:11px;color:var(--muted)}.v{font-size:20px;font-weight:800;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}
+h2{font-size:16px;margin:20px 2px 10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,.btn{border:0;border-radius:10px;padding:11px 13px;background:var(--blue);color:white;font-weight:650;font-size:13px}
+button.secondary{background:#eaf1fc;color:#164b9b}button.danger{background:#fff0ee;color:#b42318}
+input,select{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;background:white;font:inherit;margin:5px 0 10px}
+label{display:block;font-size:12px;color:#475467;font-weight:650;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:4}
+.tabs button{background:white;color:#667085;padding:8px 5px;font-size:10px;flex:1}.tabs button.active{color:var(--blue);background:#edf4ff}
+.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:11px}
+.panel{background:white;border:1px solid var(--line);padding:14px;border-radius:14px;margin-bottom:12px}
+.hidden{display:none!important}.login{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#123b79,#1765d1)}
+.loginbox{background:white;border-radius:20px;padding:24px;width:100%;max-width:380px}.loginbox h1{margin:0;color:#123b79}.loginbox p{color:var(--muted)}
+.notice{padding:10px;border-radius:10px;background:#fff8e7;color:#854d0e;font-size:12px;margin:10px 0}
+.small{font-size:11px;color:var(--muted)}.pill{background:#edf4ff;color:#164b9b;padding:4px 8px;border-radius:20px;font-size:10px}
+</style></head><body>
+<div id="login" class="login"><div class="loginbox"><div style="font-size:34px">📱</div><h1>AGUZ CELLULER</h1><p>Aplikasi pembukuan konter pulsa</p>
+<label>Kata sandi</label><input id="pin" type="password" inputmode="numeric" placeholder="Masukkan kata sandi" onkeydown="if(event.key==='Enter')login()">
+<button style="width:100%;margin-top:8px" onclick="login()">Masuk</button><div id="loginerr" class="small" style="color:#d92d20;margin-top:10px"></div>
+<div class="notice">Kata sandi awal: <b>123456</b>. Segera ubah melalui menu Pengaturan setelah masuk.</div></div></div>
+<div id="app" class="hidden"><header><div class="brand">AGUZ CELLULER</div><div class="sub">Pembukuan konter pulsa • Ringkas dan praktis</div></header>
+<main>
+<section id="dashboard">
+<div class="cards">
+<div class="card"><div class="k">Omzet hari ini</div><div class="v" id="omzet">Rp0</div></div>
+<div class="card"><div class="k">Laba hari ini</div><div class="v green" id="laba">Rp0</div></div>
+<div class="card"><div class="k">Saldo kas</div><div class="v" id="saldo">Rp0</div></div>
+<div class="card"><div class="k">Piutang pelanggan</div><div class="v red" id="piutang">Rp0</div></div>
+</div>
+<h2>Aktivitas terbaru</h2><div class="panel" id="recent"></div>
+<div class="toolbar"><button onclick="show('transaksi')">＋ Transaksi baru</button><button class="secondary" onclick="show('kas')">＋ Catat kas</button></div>
+</section>
+<section id="transaksi" class="hidden"><h2>Tambah transaksi</h2><div class="panel">
+<label>Nama pelanggan / nomor HP</label><input id="tCustomer" placeholder="Contoh: 08123456789">
+<div class="row"><div><label>Jenis</label><select id="tType"><option>Pulsa</option><option>Paket Data</option><option>Token Listrik</option><option>Aksesoris</option><option>Lainnya</option></select></div><div><label>Produk / keterangan</label><input id="tProduct" placeholder="Contoh: Pulsa 10.000"></div></div>
+<div class="row"><div><label>Harga modal (Rp)</label><input id="tCost" type="number" min="0" placeholder="8000"></div><div><label>Harga jual (Rp)</label><input id="tPrice" type="number" min="0" placeholder="11000"></div></div>
+<label>Status pembayaran</label><select id="tStatus"><option value="Lunas">Lunas</option><option value="Hutang">Belum dibayar (piutang)</option></select>
+<button onclick="addTransaction()">Simpan transaksi</button></div><h2>Riwayat transaksi</h2><div class="panel" id="transactions"></div></section>
+<section id="kas" class="hidden"><h2>Catat kas</h2><div class="panel"><div class="row"><div><label>Jenis kas</label><select id="kType"><option value="Masuk">Kas masuk</option><option value="Keluar">Kas keluar</option></select></div><div><label>Jumlah (Rp)</label><input id="kAmount" type="number" min="1"></div></div><label>Keterangan</label><input id="kNote" placeholder="Contoh: tambah modal / bayar listrik"><button onclick="addCash()">Simpan kas</button></div><h2>Riwayat kas</h2><div class="panel" id="cashlist"></div></section>
+<section id="stok" class="hidden"><h2>Stok produk</h2><div class="panel"><label>Nama produk</label><input id="sName" placeholder="Nama produk"><div class="row"><div><label>Jumlah stok</label><input id="sQty" type="number" min="0"></div><div><label>Harga modal (Rp)</label><input id="sCost" type="number" min="0"></div></div><button onclick="addStock()">Tambah stok</button></div><div class="panel" id="stocklist"></div></section>
+<section id="pelanggan" class="hidden"><h2>Data pelanggan & piutang</h2><div class="panel"><label>Nama pelanggan</label><input id="cName" placeholder="Nama pelanggan"><label>Nomor HP</label><input id="cPhone" placeholder="Nomor HP"><button onclick="addCustomer()">Tambah pelanggan</button></div><div class="panel" id="customerlist"></div></section>
+<section id="laporan" class="hidden"><h2>Laporan</h2><div class="cards"><div class="card"><div class="k">Omzet bulan ini</div><div class="v" id="monthOmzet">Rp0</div></div><div class="card"><div class="k">Laba bulan ini</div><div class="v green" id="monthProfit">Rp0</div></div></div><div class="panel" id="reportdetail" style="margin-top:12px"></div></section>
+<section id="pengaturan" class="hidden"><h2>Pengaturan & keamanan</h2><div class="panel"><label>Kata sandi lama</label><input id="oldPin" type="password" inputmode="numeric"><label>Kata sandi baru (minimal 6 karakter)</label><input id="newPin" type="password" inputmode="numeric"><button onclick="changePin()">Ubah kata sandi</button><div id="pinmsg" class="small"></div></div>
+<div class="panel"><h2 style="margin-top:0">Backup data</h2><p class="small">Simpan file backup secara berkala. Data tersimpan di perangkat ini.</p><div class="toolbar"><button onclick="backup()">Ekspor backup</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Pulihkan backup</button><input id="restoreFile" class="hidden" type="file" accept="application/json" onchange="restore(event)"></div><button class="danger" onclick="lockApp()">Kunci aplikasi</button></div></section>
+</main><nav class="tabs">
+<button class="active" onclick="show('dashboard',this)">⌂<br>Beranda</button><button onclick="show('transaksi',this)">▣<br>Transaksi</button><button onclick="show('kas',this)">◉<br>Kas</button><button onclick="show('stok',this)">▤<br>Stok</button><button onclick="show('pelanggan',this)">♙<br>Pelanggan</button><button onclick="show('laporan',this)">▥<br>Laporan</button><button onclick="show('pengaturan',this)">⚙<br>Setelan</button>
+</nav></div>
+<script>
+const KEY='aguz_book_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"transactions":[],"cash":[],"stock":[],"customers":[]}');
+const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const today=()=>new Date().toISOString().slice(0,10);
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+function login(){let p=document.getElementById('pin').value;if(window.AndroidSecurity && AndroidSecurity.verifyPin(p)){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render()}else document.getElementById('loginerr').textContent='Kata sandi salah. Silakan coba lagi.'}
+function lockApp(){document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('pin').value=''}
+function show(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else {let ix=['dashboard','transaksi','kas','stok','pelanggan','laporan','pengaturan'].indexOf(id);document.querySelectorAll('.tabs button')[ix]?.classList.add('active')}render()}
+function addTransaction(){let cost=+tCost.value,price=+tPrice.value;if(!tProduct.value.trim()||price<=0||cost<0)return alert('Isi produk dan harga jual dengan benar.');db.transactions.unshift({id:Date.now(),date:today(),customer:tCustomer.value, type:tType.value,product:tProduct.value,cost,price,status:tStatus.value,paid:tStatus.value==='Lunas'?price:0});if(tStatus.value==='Lunas')db.cash.push({date:today(),type:'Masuk',amount:price,note:'Penjualan '+tProduct.value});else if(tCustomer.value){let c=db.customers.find(x=>x.name.toLowerCase()===tCustomer.value.toLowerCase());if(!c){c={name:tCustomer.value,phone:'',debt:0};db.customers.push(c)}c.debt=(c.debt||0)+price}['tCustomer','tProduct','tCost','tPrice'].forEach(x=>document.getElementById(x).value='');save();alert('Transaksi tersimpan.')}
+function addCash(){let amount=+kAmount.value;if(amount<=0)return alert('Masukkan jumlah kas.');db.cash.unshift({date:today(),type:kType.value,amount,note:kNote.value});kAmount.value='';kNote.value='';save()}
+function addStock(){if(!sName.value.trim())return alert('Nama produk wajib diisi.');db.stock.push({name:sName.value,qty:+sQty.value||0,cost:+sCost.value||0});sName.value='';sQty.value='';sCost.value='';save()}
+function addCustomer(){if(!cName.value.trim())return alert('Nama pelanggan wajib diisi.');db.customers.push({name:cName.value,phone:cPhone.value,debt:0});cName.value='';cPhone.value='';save()}
+function payDebt(i){let c=db.customers[i],v=+prompt('Jumlah pembayaran (Rp)',c.debt||0);if(!v||v<=0||v>c.debt)return alert('Jumlah tidak valid.');c.debt-=v;db.cash.unshift({date:today(),type:'Masuk',amount:v,note:'Pelunasan piutang '+c.name});save()}
+function delCustomer(i){if(confirm('Hapus data pelanggan ini?')){db.customers.splice(i,1);save()}}
+function delTx(i){if(confirm('Hapus transaksi ini? Catatan kas terkait tidak otomatis dihapus.')){db.transactions.splice(i,1);save()}}
+function changePin(){let ok=AndroidSecurity.changePin(oldPin.value,newPin.value);pinmsg.textContent=ok?'Kata sandi berhasil diubah.':'Gagal. Periksa kata sandi lama dan pastikan sandi baru minimal 6 karakter.';if(ok){oldPin.value='';newPin.value=''}}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='backup-aguz-celluler-'+today()+'.json';a.click();URL.revokeObjectURL(u)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.transactions||!x.cash||!x.customers||!x.stock)throw 0;if(confirm('Ganti seluruh data saat ini dengan data backup?')){db=x;save();alert('Backup berhasil dipulihkan.')}}catch(_){alert('File backup tidak valid.')}};r.readAsText(f)}
+function render(){
+let tx=db.transactions,ca=db.cash,day=tx.filter(x=>x.date===today()),month=tx.filter(x=>x.date.slice(0,7)===today().slice(0,7));
+let omzet=arr=>arr.reduce((a,x)=>a+x.price,0),profit=arr=>arr.reduce((a,x)=>a+x.price-x.cost,0);
+let cash=ca.reduce((a,x)=>a+(x.type==='Masuk'?x.amount:-x.amount),0);
+omzetEl.textContent=money(omzet(day));labaEl.textContent=money(profit(day));saldoEl.textContent=money(cash);piutangEl.textContent=money(db.customers.reduce((a,x)=>a+(x.debt||0),0));
+monthOmzet.textContent=money(omzet(month));monthProfit.textContent=money(profit(month));
+recent.innerHTML=tx.slice(0,5).map(x=>`<div class="item"><div><b>${esc(x.product)}</b><div class="muted">${x.date} • ${esc(x.customer||x.type)}</div></div><b>${money(x.price)}</b></div>`).join('')||'<span class="muted">Belum ada transaksi.</span>';
+transactions.innerHTML=tx.map((x,i)=>`<div class="item"><div><b>${esc(x.product)}</b><div class="muted">${x.date} • ${esc(x.customer||'-')} • ${x.status}</div><div class="muted">Modal ${money(x.cost)} • Laba ${money(x.price-x.cost)}</div></div><div style="text-align:right"><b>${money(x.price)}</b><br><button class="danger" onclick="delTx(${i})">Hapus</button></div></div>`).join('')||'<span class="muted">Belum ada transaksi.</span>';
+cashlist.innerHTML=ca.map(x=>`<div class="item"><div><b>${esc(x.note||x.type)}</b><div class="muted">${x.date} • ${x.type}</div></div><b class="${x.type==='Masuk'?'green':'red'}">${x.type==='Masuk'?'+':'−'}${money(x.amount)}</b></div>`).join('')||'<span class="muted">Belum ada catatan kas.</span>';
+stocklist.innerHTML=db.stock.map((x,i)=>`<div class="item"><div><b>${esc(x.name)}</b><div class="muted">Modal ${money(x.cost)}</div></div><div><b>Stok: ${x.qty}</b><br><button class="danger" onclick="db.stock.splice(${i},1);save()">Hapus</button></div></div>`).join('')||'<span class="muted">Belum ada stok.</span>';
+customerlist.innerHTML=db.customers.map((x,i)=>`<div class="item"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.phone||'Tanpa nomor')} • Piutang ${money(x.debt||0)}</div></div><div>${x.debt>0?`<button class="secondary" onclick="payDebt(${i})">Bayar</button>`:''}<button class="danger" onclick="delCustomer(${i})">Hapus</button></div></div>`).join('')||'<span class="muted">Belum ada pelanggan.</span>';
+let inM=ca.filter(x=>x.date.slice(0,7)===today().slice(0,7)&&x.type==='Masuk').reduce((a,x)=>a+x.amount,0),outM=ca.filter(x=>x.date.slice(0,7)===today().slice(0,7)&&x.type==='Keluar').reduce((a,x)=>a+x.amount,0);
+reportdetail.innerHTML=`<div class="item"><span>Jumlah transaksi bulan ini</span><b>${month.length}</b></div><div class="item"><span>Kas masuk bulan ini</span><b class="green">${money(inM)}</b></div><div class="item"><span>Kas keluar bulan ini</span><b class="red">${money(outM)}</b></div><div class="item"><span>Laba kotor bulan ini</span><b>${money(profit(month))}</b></div><p class="small">Laba dihitung dari harga jual dikurangi harga modal setiap transaksi. Piutang belum dianggap sebagai kas masuk sampai dicatat pembayarannya.</p>`;
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const omzetEl=document.getElementById('omzet'),labaEl=document.getElementById('laba'),saldoEl=document.getElementById('saldo'),piutangEl=document.getElementById('piutang');
+</script></body></html>
